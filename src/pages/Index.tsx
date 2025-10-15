@@ -16,9 +16,9 @@ const Index = () => {
   useEffect(() => {
     const savedTasks = localStorage.getItem('tasks');
     if (savedTasks) {
-      const parsedTasks = JSON.parse(savedTasks);
+      const parsedTasks: Array<Omit<Task, 'dueDate' | 'createdAt'>> & Array<{ dueDate: string; createdAt: string }> = JSON.parse(savedTasks);
       // Convert date strings back to Date objects
-      const tasksWithDates = parsedTasks.map((task: any) => ({
+      const tasksWithDates = parsedTasks.map((task) => ({
         ...task,
         dueDate: new Date(task.dueDate),
         createdAt: new Date(task.createdAt),
